@@ -1,5 +1,5 @@
 'use strict';
-/* Exam Prep v2.2 Mobile: logic that only the phone build uses (kept out of core.js so core.js stays identical to the
+/* Exam Prep v2.2.1 Mobile: logic that only the phone build uses (kept out of core.js so core.js stays identical to the
    desktop app). Pure functions: the catalog list, Quick 10, and the text size setting. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();

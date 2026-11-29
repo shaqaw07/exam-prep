@@ -1,10 +1,10 @@
 'use strict';
-/* Exam Prep v2.2 Mobile UI (phone build; shares its logic with the desktop app's core.js). Uses Core for all logic. All text goes in via textContent (no innerHTML). */
+/* Exam Prep v2.2.1 Mobile UI (phone build; shares its logic with the desktop app's core.js). Uses Core for all logic. All text goes in via textContent (no innerHTML). */
 (function () {
   const C = window.Core;
   const V1_KEY = 'examprep.db.v1'; // where version 1 kept its data (browser storage)
   const ML = window.MobileLogic;
-  const MOBILE_VERSION = '2.2.0';
+  const MOBILE_VERSION = '2.2.1';
   const V2_KEY = 'examprep.db.v2'; // used only when there is no desktop file storage (tests, plain browser)
   const $ = (id) => document.getElementById(id);
 
@@ -199,10 +199,44 @@
   const examName = (id) => (db.profiles[id] ? db.profiles[id].name : id);
 
   // ---------- navigation ----------
-  function go(v) {
+  // Back button (Mobile 2.2.1). navStack holds the screens we came from. Going to a screen that is already in the stack
+  // drops everything above it, so "Back to <exam>" buttons do not pile up screens. Home clears the stack.
+  let navStack = [];
+  const vkey = (v) => v.name + ':' + (v.examId || v.attemptId || '');
+  function pushPrev(v) {
+    if (!v || v.name === 'take' || v.name === 'home') return;
+    if (navStack.length && vkey(navStack[navStack.length - 1]) === vkey(v)) navStack[navStack.length - 1] = v; else navStack.push(v);
+    if (navStack.length > 20) navStack.shift();
+  }
+  function viewExists(v) {
+    if (v.name === 'home') return true;
+    if (v.name === 'results') return !!(db.attempts[v.attemptId] && db.profiles[db.attempts[v.attemptId].examId]);
+    return !!db.profiles[v.examId];
+  }
+  function parentView(v) {
+    if (v.name === 'results') { const a = db.attempts[v.attemptId]; return a && db.profiles[a.examId] ? { name: 'exam', examId: a.examId } : { name: 'home' }; }
+    if (v.name === 'history') return db.profiles[v.examId] ? { name: 'exam', examId: v.examId } : { name: 'home' };
+    return { name: 'home' };
+  }
+  function goBack() {
+    if (view.name === 'home' || view.name === 'take') return;
+    let target = null;
+    if (!view.fresh) { while (navStack.length && !target) { const c = navStack.pop(); if (viewExists(c) && vkey(c) !== vkey(view)) target = c; } }
+    if (!target) { target = parentView(view); navStack = []; }
+    go(target, true);
+  }
+  function go(v, isBack) {
     stopTimer();
     if (attempt && attempt.status === 'in-progress') { C.tick(attempt, Date.now()); C.saveAttempt(db, attempt); saveNow(); }
     attempt = null;
+    if (!isBack) {
+      if (v.name === 'home') navStack = [];
+      else {
+        const at = navStack.findIndex((x) => vkey(x) === vkey(v));
+        if (at >= 0) navStack.length = at; // going back to a screen we already passed: drop the ones above it
+        else pushPrev(view);
+      }
+    }
     view = v;
     render();
   }
@@ -213,6 +247,7 @@
     main.replaceChildren();
     $('crumb').textContent = '';
     document.body.classList.toggle('taking', view.name === 'take'); // phone layout: a slimmer top bar while answering
+    $('backBtn').hidden = !(view.name === 'exam' || view.name === 'results' || view.name === 'history');
     const fn = { home: renderHome, exam: renderExam, take: renderTake, results: renderResults, history: renderHistory }[view.name];
     if (readOnly) main.appendChild(readOnlyBanner());
     main.appendChild(fn());
@@ -278,6 +313,7 @@
     if (!a || !db.profiles[a.examId]) return toast('That attempt cannot be opened.');
     C.restoreAttempt(a, Date.now());
     attempt = a;
+    pushPrev(view);
     view = { name: 'take', idx: a.currentIndex };
     render();
     startTimer();
@@ -416,6 +452,7 @@
     try { attempt = C.createAttempt(opts); } catch (e) { return toast(e.message); }
     C.saveAttempt(db, attempt);
     save();
+    pushPrev(view);
     view = { name: 'take' };
     render();
     startTimer();
@@ -576,7 +613,7 @@
     const id = attempt.id;
     attempt = null;
     document.querySelectorAll('.modal-back').forEach((m) => m.remove());
-    view = { name: 'results', attemptId: id, filter: 'all' };
+    view = { name: 'results', attemptId: id, filter: 'all', fresh: true }; // fresh: Back goes to the exam page, not into the attempt
     render();
     if (timedOut) toast('Time is up. Your attempt was submitted.');
   }
@@ -1042,7 +1079,7 @@
         h('button', { class: 'primary', id: 'saveBackupBtn', onclick: () => { download('exam-prep-backup-' + stamp() + '.json', JSON.stringify(C.makeBackup(db, Date.now()), null, 1), 'application/json', () => { setMeta({ lastBackupAt: Date.now() }); toast('Backup saved.'); }); } }, 'Save backup file'),
         h('button', { onclick: () => { document.querySelectorAll('.modal-back').forEach((m) => m.remove()); openImport(); } }, 'Restore from file...')),
       h('p', { class: 'small', id: 'lastBackupLine' }, lastAt ? 'Last backup: ' + dateText(lastAt) + '.' : 'No backup saved yet.'),
-      h('p', { class: 'small muted' }, 'Exam Prep v2.2 Mobile ' + MOBILE_VERSION + ' (app logic ' + C.APP_VERSION + ', data format ' + C.DB_VERSION + '). ' + (adapter.kind === 'idb' ? 'Saved on this device (browser database), with automatic snapshots of older data.' : adapter.kind === 'file' ? 'Saved to a file in the app data folder, with automatic backups.' : 'Saved in browser storage.')),
+      h('p', { class: 'small muted' }, 'Exam Prep v2.2.1 Mobile ' + MOBILE_VERSION + ' (app logic ' + C.APP_VERSION + ', data format ' + C.DB_VERSION + '). ' + (adapter.kind === 'idb' ? 'Saved on this device (browser database), with automatic snapshots of older data.' : adapter.kind === 'file' ? 'Saved to a file in the app data folder, with automatic backups.' : 'Saved in browser storage.')),
       window.__storageNote ? h('p', { class: 'small', style: 'color:var(--warn)' }, window.__storageNote) : null,
       usageLine,
       textSizeBox(),
@@ -1108,6 +1145,7 @@
     }
     go({ name: 'home' });
   });
+  $('backBtn').addEventListener('click', goBack);
   $('importBtn').addEventListener('click', openImport);
   $('dataBtn').addEventListener('click', openData);
 

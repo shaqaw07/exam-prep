@@ -1,5 +1,5 @@
 'use strict';
-/* Exam Prep v2.2 Mobile: start-up. Opens IndexedDB storage first, then loads the app, then registers the offline worker. */
+/* Exam Prep v2.2.1 Mobile: start-up. Opens IndexedDB storage first, then loads the app, then registers the offline worker. */
 (function () {
   function loadScript(src) {
     return new Promise((resolve, reject) => {

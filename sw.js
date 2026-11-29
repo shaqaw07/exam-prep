@@ -1,7 +1,7 @@
 'use strict';
-/* Exam Prep v2.2 Mobile: offline worker. The build step stamps the version below with a hash of every file,
+/* Exam Prep v2.2.1 Mobile: offline worker. The build step stamps the version below with a hash of every file,
    so any change to the app makes browsers fetch and install a new copy. */
-const VERSION = 'examprep-mobile-f288fc85df63';
+const VERSION = 'examprep-mobile-b2024d312c0e';
 const FILES = ["./","index.html","style.css","core.js","mobile-logic.js","seed.js","storage.js","boot.js","ui.js","manifest.webmanifest","icons/icon-192.png","icons/icon-512.png","icons/apple-touch-icon.png","icons/favicon-32.png"];
 
 self.addEventListener('install', (e) => {
