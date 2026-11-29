@@ -1,0 +1,76 @@
+{
+ "format": "exam-catalog",
+ "formatVersion": 1,
+ "exams": [
+  {
+   "file": "exams/aws-saa-set-01.json",
+   "examId": "aws-saa-c03",
+   "id": "aws-saa-set-01",
+   "title": "AWS SAA Practice Exam 1 (65 questions)",
+   "questions": 65,
+   "domains": {
+    "performance": 15,
+    "secure": 20,
+    "resilient": 17,
+    "cost": 13
+   },
+   "hash": "388a650ef28d"
+  },
+  {
+   "file": "exams/aws-saa-set-02.json",
+   "examId": "aws-saa-c03",
+   "id": "aws-saa-set-02",
+   "title": "AWS SAA Practice Exam 2 (65 questions)",
+   "questions": 65,
+   "domains": {
+    "secure": 19,
+    "cost": 13,
+    "resilient": 17,
+    "performance": 16
+   },
+   "hash": "28c5aec0b9ea"
+  },
+  {
+   "file": "exams/aws-saa-set-03.json",
+   "examId": "aws-saa-c03",
+   "id": "aws-saa-set-03",
+   "title": "AWS SAA Practice Exam 3 (65 questions)",
+   "questions": 65,
+   "domains": {
+    "secure": 20,
+    "cost": 13,
+    "resilient": 17,
+    "performance": 15
+   },
+   "hash": "9eca518b3b2d"
+  },
+  {
+   "file": "exams/aws-saa-set-04.json",
+   "examId": "aws-saa-c03",
+   "id": "aws-saa-set-04",
+   "title": "AWS SAA Practice Exam 4 (65 questions)",
+   "questions": 65,
+   "domains": {
+    "cost": 13,
+    "secure": 19,
+    "performance": 16,
+    "resilient": 17
+   },
+   "hash": "b745288ce132"
+  },
+  {
+   "file": "exams/aws-saa-set-05.json",
+   "examId": "aws-saa-c03",
+   "id": "aws-saa-set-05",
+   "title": "AWS SAA Practice Exam 5 (65 questions)",
+   "questions": 65,
+   "domains": {
+    "cost": 13,
+    "secure": 20,
+    "performance": 15,
+    "resilient": 17
+   },
+   "hash": "52b9ed626ffc"
+  }
+ ]
+}

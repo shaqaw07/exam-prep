@@ -1,0 +1,2335 @@
+{
+ "format": "question-set",
+ "formatVersion": 2,
+ "examId": "aws-saa-c03",
+ "id": "aws-saa-set-05",
+ "title": "AWS SAA Practice Exam 5 (65 questions)",
+ "description": "Original practice questions in the style of the SAA-C03 exam. Domains follow the exam weights.",
+ "questions": [
+  {
+   "id": "q1",
+   "domain": "cost",
+   "topic": "VPC peering versus Transit Gateway data charges",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company has two VPCs in the same Region that exchange tens of terabytes of data every month. The VPCs are currently connected through an AWS Transit Gateway. Data processing charges for the transit gateway are a large part of the networking bill. The company has no other VPCs that need to be connected. It wants to reduce this cost without losing private connectivity. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Replace the transit gateway with a VPC peering connection."
+    },
+    {
+     "id": "B",
+     "text": "Connect the VPCs through a Site-to-Site VPN over the internet, with two tunnels for each connection."
+    },
+    {
+     "id": "C",
+     "text": "Add a second transit gateway so that the data is split between them."
+    },
+    {
+     "id": "D",
+     "text": "Move one of the VPCs to another Region and use public IP addresses."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "A VPC peering connection has no hourly charge, and data that stays in the same Availability Zone is free, with the standard rates otherwise. It has no per-gigabyte data processing charge like the transit gateway, so it costs less for a simple two-VPC design with high traffic.",
+   "optionNotes": {
+    "B": "A VPN adds hourly and data charges and uses the internet, which is not private connectivity within AWS.",
+    "C": "A second transit gateway adds attachment charges, and the data processing charges stay the same.",
+    "D": "Cross-Region traffic and public IP addresses add charges and remove private connectivity."
+   }
+  },
+  {
+   "id": "q2",
+   "domain": "secure",
+   "topic": "AWS Audit Manager for compliance evidence",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company must prepare for an audit against a compliance framework. The audit requires evidence that controls are operating, such as configuration snapshots, API activity, and compliance checks from many AWS services. The compliance team wants to collect this evidence continuously and automatically, and to generate assessment reports, instead of taking screenshots by hand. Which service should the company use?",
+   "options": [
+    {
+     "id": "A",
+     "text": "AWS Audit Manager, with an assessment based on the framework"
+    },
+    {
+     "id": "B",
+     "text": "Amazon Macie, with sensitive data discovery jobs on all of the buckets"
+    },
+    {
+     "id": "C",
+     "text": "AWS Shield Advanced, with protection on all of the resources"
+    },
+    {
+     "id": "D",
+     "text": "Amazon Inspector, with vulnerability scans on all of the instances"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "Audit Manager continuously collects evidence from services such as Config, CloudTrail, and Security Hub and maps it to the controls of a framework. It helps to generate assessment reports for auditors.",
+   "optionNotes": {
+    "B": "Macie finds sensitive data in S3 and does not collect evidence for a compliance framework.",
+    "C": "Shield Advanced protects against DDoS attacks and does not collect audit evidence.",
+    "D": "Inspector finds software vulnerabilities and does not map evidence to compliance controls."
+   }
+  },
+  {
+   "id": "q3",
+   "domain": "secure",
+   "topic": "Lake Formation column-level permissions",
+   "difficulty": "hard",
+   "selectCount": 2,
+   "text": "A company keeps customer data in Amazon S3 and catalogs it with AWS Glue. Analysts query the data with Amazon Athena. The tables include columns with personal data. Some analysts may see only a subset of the columns and only the rows for their own region. The company wants to manage these permissions centrally without creating copies of the data for each group. Which combination of steps meets these requirements? (Choose two.)",
+   "options": [
+    {
+     "id": "A",
+     "text": "Create a separate S3 bucket for each group of analysts and copy the allowed columns into it."
+    },
+    {
+     "id": "B",
+     "text": "Use AWS Lake Formation to grant the analysts' roles permissions on specific columns of the cataloged tables."
+    },
+    {
+     "id": "C",
+     "text": "Give the analysts read access to the whole S3 bucket and ask them not to query the personal columns."
+    },
+    {
+     "id": "D",
+     "text": "Create Lake Formation data filters with row-level conditions, such as the region, and grant them to the matching analyst roles."
+    },
+    {
+     "id": "E",
+     "text": "Encrypt the personal columns with a key that all analysts can use."
+    }
+   ],
+   "correct": [
+    "B",
+    "D"
+   ],
+   "explanation": "Lake Formation can grant permissions on tables, columns, and rows for the data in the catalog, and Athena enforces them. Column permissions and row-level data filters give each group its own view without copying data.",
+   "optionNotes": {
+    "A": "Copies for each group multiply storage and must be kept in sync, which the company wants to avoid.",
+    "C": "Trusting analysts not to query columns is not an access control, and the data would be exposed.",
+    "E": "A key that every analyst can use does not restrict who sees which columns."
+   }
+  },
+  {
+   "id": "q4",
+   "domain": "cost",
+   "topic": "Sharing Savings Plans across an organization",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company has 15 AWS accounts in an AWS Organization. One account purchased a Compute Savings Plan that is larger than its own usage, so part of the commitment is not used, while other accounts pay On-Demand rates for similar usage. The company wants to use the full commitment. What should the company do?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Keep discount sharing enabled for the organization, so the plan applies to usage in the other accounts."
+    },
+    {
+     "id": "B",
+     "text": "Cancel the Savings Plan and pay On-Demand rates in all accounts until the usage is more even."
+    },
+    {
+     "id": "C",
+     "text": "Close the other accounts and run all workloads in the account that bought the plan."
+    },
+    {
+     "id": "D",
+     "text": "Ask each account to buy its own Savings Plan of the same size as the one that was already bought."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "With consolidated billing, Savings Plans and Reserved Instances discounts can be shared across the accounts in an organization when sharing is enabled. Unused commitment in one account is applied to eligible usage in the others.",
+   "optionNotes": {
+    "B": "Savings Plans cannot be canceled in general, and paying On-Demand loses the discount.",
+    "C": "Closing accounts is a big disruption and is not needed to use the commitment.",
+    "D": "More plans would increase the total commitment and the unused part."
+   }
+  },
+  {
+   "id": "q5",
+   "domain": "secure",
+   "topic": "AWS Shield Standard",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A small company hosts a public website on Amazon EC2 behind an Application Load Balancer. A manager asks what protection against common network-layer DDoS attacks, such as SYN floods and UDP reflection attacks, the company has by default, and whether it must purchase a service to get it. Which answer is correct?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The company must subscribe to AWS Shield Advanced to get any protection."
+    },
+    {
+     "id": "B",
+     "text": "No protection is available for load balancers unless the company adds a firewall appliance in front of them."
+    },
+    {
+     "id": "C",
+     "text": "AWS Shield Standard is included at no extra charge and protects against common network and transport layer attacks."
+    },
+    {
+     "id": "D",
+     "text": "The company has to deploy and operate its own DDoS mitigation appliance in the VPC to get any protection."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "Shield Standard is enabled automatically for all AWS customers at no extra cost. It protects against the most common network and transport layer DDoS attacks, and Shield Advanced adds extra protection and support.",
+   "optionNotes": {
+    "A": "Shield Advanced adds enhanced detection, response support, and cost protection, but the baseline protection is already provided.",
+    "B": "Load balancers, CloudFront, and Route 53 are covered by Shield Standard.",
+    "D": "Customers do not need to deploy their own appliance to get the basic protection."
+   }
+  },
+  {
+   "id": "q6",
+   "domain": "performance",
+   "topic": "Redshift materialized views and result caching",
+   "difficulty": "hard",
+   "selectCount": 2,
+   "text": "A company runs an Amazon Redshift data warehouse. A dashboard repeatedly runs the same complex aggregation query on a very large fact table every few seconds. The underlying data is appended in batches every hour. The dashboard is slow and puts a heavy load on the cluster. Which combination of steps improves the performance of the dashboard? (Choose two.)",
+   "options": [
+    {
+     "id": "A",
+     "text": "Create a materialized view for the aggregation, and refresh it automatically when the data changes."
+    },
+    {
+     "id": "B",
+     "text": "Delete the fact table and ask the dashboard to query the raw files."
+    },
+    {
+     "id": "C",
+     "text": "Make sure that result caching is enabled so that identical queries return the cached result while the data is unchanged."
+    },
+    {
+     "id": "D",
+     "text": "Disable the workload management queues so that all queries run in one queue."
+    },
+    {
+     "id": "E",
+     "text": "Convert the fact table to the ALL distribution style on every node."
+    }
+   ],
+   "correct": [
+    "A",
+    "C"
+   ],
+   "explanation": "A materialized view stores the precomputed result of the aggregation and can be refreshed automatically, so the dashboard avoids recomputing it. Result caching returns the stored result for identical queries when the data has not changed.",
+   "optionNotes": {
+    "B": "Deleting the table removes the data warehouse functionality and makes queries on raw files slower.",
+    "D": "Disabling the queues removes the control of the resources between workloads and does not speed up the repeated query.",
+    "E": "ALL distribution on a very large fact table multiplies the storage and the load time and does not remove the cost of the aggregation."
+   }
+  },
+  {
+   "id": "q7",
+   "domain": "resilient",
+   "topic": "AWS DMS Multi-AZ replication instance",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company uses AWS Database Migration Service (AWS DMS) to continuously replicate an on-premises database to Amazon Aurora during a long migration. The replication instance failed once, and replication stopped until an engineer restarted it. The company wants replication to continue automatically if the replication instance or its Availability Zone fails. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Create the replication instance with the Multi-AZ option, which keeps a standby in another zone."
+    },
+    {
+     "id": "B",
+     "text": "Take a snapshot of the replication instance every day and restore it when the instance fails."
+    },
+    {
+     "id": "C",
+     "text": "Run two separate replication tasks on the same instance so that one continues when the other fails."
+    },
+    {
+     "id": "D",
+     "text": "Restart the replication task by hand each morning, and monitor it with an alarm during the day."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "A Multi-AZ DMS replication instance keeps a standby instance in a different Availability Zone and fails over automatically, so continuous replication continues after a failure.",
+   "optionNotes": {
+    "B": "Replication instances do not use snapshots, and a snapshot does not provide automatic failover.",
+    "C": "Two tasks on the same instance still depend on that one instance.",
+    "D": "A daily manual restart does not prevent downtime after a failure."
+   }
+  },
+  {
+   "id": "q8",
+   "domain": "secure",
+   "topic": "Route 53 Resolver DNS Firewall",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company runs workloads in VPCs and wants to stop instances from resolving the names of known malicious domains, for example to prevent malware from contacting command-and-control servers by DNS. The company wants to manage the rules centrally across many VPCs and to log the blocked queries. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Add rules to each security group that deny the IP addresses of the bad domains."
+    },
+    {
+     "id": "B",
+     "text": "Create a network ACL that denies all UDP traffic on port 53 so that no names can be resolved at all."
+    },
+    {
+     "id": "C",
+     "text": "Turn on VPC Flow Logs and review the logs every day for queries to the bad domains."
+    },
+    {
+     "id": "D",
+     "text": "Use Route 53 Resolver DNS Firewall with domain lists on the VPCs, managed centrally with Firewall Manager."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "DNS Firewall filters outbound DNS queries from VPCs with domain lists, and it can block, alert on, or allow queries. Firewall Manager applies the rule groups to many VPCs and accounts, and the query logs show the blocked queries.",
+   "optionNotes": {
+    "A": "Security groups only allow traffic and cannot deny it, and IP addresses of malicious domains change often.",
+    "B": "Blocking all DNS traffic would stop name resolution for the workloads and break the applications.",
+    "C": "Flow logs show that DNS traffic occurred but do not block anything and do not show domain names."
+   }
+  },
+  {
+   "id": "q9",
+   "domain": "performance",
+   "topic": "Network Load Balancer for UDP traffic",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company runs a multiplayer game server on Amazon EC2 instances. Clients send UDP packets to the servers and need very low latency. The company wants a load balancer that can handle UDP traffic, scale to millions of packets per second, and spread the traffic across several instances. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "An Application Load Balancer with a UDP listener."
+    },
+    {
+     "id": "B",
+     "text": "A Network Load Balancer with a UDP listener."
+    },
+    {
+     "id": "C",
+     "text": "A Classic Load Balancer with an HTTPS listener."
+    },
+    {
+     "id": "D",
+     "text": "An Amazon CloudFront distribution with the instances as an origin."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "A Network Load Balancer works at layer 4 and supports TCP, UDP, and TLS listeners. It is designed for very high performance and low latency.",
+   "optionNotes": {
+    "A": "Application Load Balancers support HTTP and HTTPS only and have no UDP listeners.",
+    "C": "A Classic Load Balancer with HTTPS cannot carry UDP traffic.",
+    "D": "CloudFront delivers HTTP and HTTPS content and does not proxy UDP traffic."
+   }
+  },
+  {
+   "id": "q10",
+   "domain": "performance",
+   "topic": "Step Functions Express Workflows",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company processes about 100,000 short events per second from a streaming source. Each event runs through a workflow of several AWS Lambda functions and finishes in under a minute. The company needs a very high rate of starts and low cost per execution, and it does not need to keep an execution history for each event for a long time. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "AWS Step Functions Express Workflows"
+    },
+    {
+     "id": "B",
+     "text": "AWS Step Functions Standard Workflows with a one-year execution time"
+    },
+    {
+     "id": "C",
+     "text": "A chain of Amazon SQS queues with one function for each step"
+    },
+    {
+     "id": "D",
+     "text": "An Amazon EC2 instance that runs a long-running script for each event"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "Express Workflows are designed for high-volume, short-duration workloads, with a very high start rate and pricing that is based on the number of executions and their duration. Detailed execution history is not kept in the service.",
+   "optionNotes": {
+    "B": "Standard Workflows have a lower start rate and a price per state transition, so they are costlier for high-volume short events, and a long duration is not needed.",
+    "C": "A chain of queues needs custom code for orchestration and error handling and loses the visual workflow.",
+    "D": "An instance for each event does not scale to this rate and is expensive."
+   }
+  },
+  {
+   "id": "q11",
+   "domain": "secure",
+   "topic": "Effective permissions with boundaries and SCPs",
+   "difficulty": "hard",
+   "selectCount": 1,
+   "text": "An IAM role in a member account of an AWS organization has an identity-based policy that allows s3:* on all resources. The role also has a permissions boundary that allows only ec2:* actions. The organization's service control policies allow all actions. A developer who uses the role calls s3:ListAllMyBuckets and gets an access denied error. What explains the result?",
+   "options": [
+    {
+     "id": "A",
+     "text": "The SCP must contain an explicit allow for Amazon S3 in addition to the allow-all statement."
+    },
+    {
+     "id": "B",
+     "text": "The identity-based policy takes precedence over the boundary, so the request should be allowed."
+    },
+    {
+     "id": "C",
+     "text": "The permissions boundary and the SCP are added together, so S3 is allowed through the SCP."
+    },
+    {
+     "id": "D",
+     "text": "The effective permissions are the intersection of all the policies, so the boundary blocks S3."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "For a principal with a permissions boundary, an action is allowed only if the identity-based policy, the permissions boundary, and the applicable SCPs all allow it. The boundary allows only EC2 actions, so the S3 call is denied implicitly.",
+   "optionNotes": {
+    "A": "An allow-all SCP already allows S3, and SCPs do not grant permissions by themselves. The limit comes from the boundary.",
+    "B": "The boundary limits the maximum permissions, and the identity-based policy cannot go beyond it.",
+    "C": "These are not added together. Each of them is a limit that must allow the action."
+   }
+  },
+  {
+   "id": "q12",
+   "domain": "resilient",
+   "topic": "Route 53 Application Recovery Controller",
+   "difficulty": "hard",
+   "selectCount": 1,
+   "text": "A company runs a critical application in two Regions with active-passive failover. The company has seen that failover automation that depends on the control plane of the Region in trouble can fail at the moment it is needed. The company wants a way to shift traffic to the standby Region that works through a highly available data plane, with safety rules that prevent both Regions from being turned off at the same time. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Use Route 53 Application Recovery Controller routing controls with safety rules, tied to health checks for the DNS records."
+    },
+    {
+     "id": "B",
+     "text": "Run a script on an EC2 instance in the primary Region that updates the DNS records on failure."
+    },
+    {
+     "id": "C",
+     "text": "Use a Route 53 simple routing record that has the addresses of both Regions."
+    },
+    {
+     "id": "D",
+     "text": "Ask the operations team to change the DNS records in the console during an outage."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "Application Recovery Controller routing controls use a highly available data plane with several Regional endpoints, so traffic can be shifted even if a Region is impaired. Safety rules help to prevent unsafe states, such as turning off both Regions.",
+   "optionNotes": {
+    "B": "A script in the failing Region may fail with the Region, and it has no safety rules.",
+    "C": "A simple record has no health-based failover and sends clients to both Regions.",
+    "D": "A manual change in the console relies on people and the control plane, which may be unavailable or slow during an outage."
+   }
+  },
+  {
+   "id": "q13",
+   "domain": "cost",
+   "topic": "EC2 Instance Savings Plans versus Compute Savings Plans",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company runs a large fleet of m6i instances in us-east-1 that it expects to run for the next three years, with no plan to change the instance family or the Region. The company wants the largest possible discount that it can get with a Savings Plan, and it does not need flexibility across families, Regions, or services. Which option should the company choose?",
+   "options": [
+    {
+     "id": "A",
+     "text": "A Compute Savings Plan, because it has the highest discount of all the options."
+    },
+    {
+     "id": "B",
+     "text": "An EC2 Instance Savings Plan for the m6i family in us-east-1, with the deeper discount."
+    },
+    {
+     "id": "C",
+     "text": "On-Demand pricing, because a commitment always costs more than paying for each hour."
+    },
+    {
+     "id": "D",
+     "text": "A Convertible Reserved Instance for a different family than the one that is used."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "An EC2 Instance Savings Plan commits to a family in a Region and offers a higher discount than a Compute Savings Plan, which has less discount in exchange for flexibility across families, Regions, and services.",
+   "optionNotes": {
+    "A": "Compute Savings Plans offer more flexibility but a lower discount than EC2 Instance Savings Plans.",
+    "C": "Commitments lower the price for usage that is steady and known.",
+    "D": "A Reserved Instance for a different family would not apply to the instances that the company runs."
+   }
+  },
+  {
+   "id": "q14",
+   "domain": "performance",
+   "topic": "DynamoDB parallel scan",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company needs to read every item of a large Amazon DynamoDB table once a day to load it into an analytics system. A sequential Scan takes hours. The table has plenty of provisioned read capacity during the nightly window. The company wants to reduce the time that the full read takes with the least effort. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Query the table by the partition key in a loop for every possible key."
+    },
+    {
+     "id": "B",
+     "text": "Use a parallel Scan with several segments, where each worker reads a different segment."
+    },
+    {
+     "id": "C",
+     "text": "Add a DynamoDB Accelerator (DAX) cluster and run the same sequential Scan."
+    },
+    {
+     "id": "D",
+     "text": "Convert the table to a global table so that the data is read from two Regions."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "A parallel Scan divides the table into segments that several workers read at the same time. It uses the available read capacity to shorten the total time of a full-table read.",
+   "optionNotes": {
+    "A": "A loop over all keys needs the list of keys and makes many more requests than a scan.",
+    "C": "DAX caches repeated reads and does not speed up a one-time full read of the table.",
+    "D": "A global table adds replicas and cost, and a scan on a replica is as slow as on the original."
+   }
+  },
+  {
+   "id": "q15",
+   "domain": "secure",
+   "topic": "Multi-Region replication of AWS Secrets Manager secrets",
+   "difficulty": "hard",
+   "selectCount": 3,
+   "text": "A company stores database credentials in AWS Secrets Manager in us-east-1. The application also runs in a standby stack in us-west-2 for disaster recovery. In a failover, the stack in us-west-2 must be able to read the credentials even if us-east-1 is unavailable, and the secret must be encrypted with a key in the Region where it is stored. Rotated values must stay in sync. Which combination of steps meets these requirements? (Choose three.)",
+   "options": [
+    {
+     "id": "A",
+     "text": "Configure replication of the secret to us-west-2 in Secrets Manager."
+    },
+    {
+     "id": "B",
+     "text": "Copy the secret value into the application's source code in the standby stack."
+    },
+    {
+     "id": "C",
+     "text": "Choose a KMS key in us-west-2 for the replica, such as a replica of a multi-Region key."
+    },
+    {
+     "id": "D",
+     "text": "Create a new secret in us-west-2 by hand and update it every time the credentials change."
+    },
+    {
+     "id": "E",
+     "text": "Allow the standby application's role in us-west-2 to read the replica secret through its permissions."
+    },
+    {
+     "id": "F",
+     "text": "Have the standby application read the secret from us-east-1 by using a cross-Region API call."
+    }
+   ],
+   "correct": [
+    "A",
+    "C",
+    "E"
+   ],
+   "explanation": "Secrets Manager can replicate a secret to other Regions and keep the replicas in sync with rotations. Each replica is encrypted with a KMS key in its own Region, and the application in the standby Region needs permission to read the replica.",
+   "optionNotes": {
+    "B": "Credentials in the source code are exposed and cannot be rotated safely.",
+    "D": "A manual copy must be updated at every rotation, and it can easily fall out of sync.",
+    "F": "A call to us-east-1 would fail when that Region is unavailable, which is the situation that the design must survive."
+   }
+  },
+  {
+   "id": "q16",
+   "domain": "resilient",
+   "topic": "Volume Gateway for disaster recovery",
+   "difficulty": "hard",
+   "selectCount": 2,
+   "text": "A company has on-premises application servers that use iSCSI block volumes of 20 TB. The company wants to recover the servers on Amazon EC2 within hours if the data center is lost. It also wants low latency for the frequently used data on premises and a point-in-time copy of the volumes in AWS, with the least disruption to the applications. Which combination of steps meets these requirements? (Choose two.)",
+   "options": [
+    {
+     "id": "A",
+     "text": "Deploy an AWS Storage Gateway Volume Gateway in cached volume mode and expose the volumes to the servers by iSCSI."
+    },
+    {
+     "id": "B",
+     "text": "Deploy an AWS Storage Gateway File Gateway and change the applications to use NFS shares."
+    },
+    {
+     "id": "C",
+     "text": "Schedule gateway volume snapshots, which are stored in AWS as EBS snapshots, and create EBS volumes from them for EC2 instances during a recovery."
+    },
+    {
+     "id": "D",
+     "text": "Copy the volumes to a USB drive every night and drive it to a second data center."
+    },
+    {
+     "id": "E",
+     "text": "Move the applications to Amazon S3 Glacier Deep Archive so that no recovery is needed."
+    }
+   ],
+   "correct": [
+    "A",
+    "C"
+   ],
+   "explanation": "A cached Volume Gateway stores the data in AWS and keeps the frequently used data in a local cache, using the iSCSI protocol that the servers already use. Its point-in-time snapshots are stored as EBS snapshots, so new EBS volumes can be created from them and attached to EC2 instances in a recovery.",
+   "optionNotes": {
+    "B": "A File Gateway presents file shares and not block volumes, so the applications would have to change.",
+    "D": "A nightly manual transport leaves an RPO of a day or more and takes a long time to restore.",
+    "E": "Glacier Deep Archive is not a block storage that applications can run on."
+   }
+  },
+  {
+   "id": "q17",
+   "domain": "cost",
+   "topic": "Deleting unneeded RDS manual snapshots",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company's storage bill includes a large charge for Amazon RDS snapshot storage. The charge is mostly from manual snapshots that were taken for old test databases that no longer exist. The snapshots are not used by any compliance requirement. The company wants to reduce the charge with the least effort. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Increase the retention period of automated backups to 35 days."
+    },
+    {
+     "id": "B",
+     "text": "Copy all the manual snapshots to another Region so that there is a second copy of each one."
+    },
+    {
+     "id": "C",
+     "text": "Delete the manual snapshots of deleted databases that are not needed."
+    },
+    {
+     "id": "D",
+     "text": "Convert the snapshots into read replicas so that the databases are available for reads and writes."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "Manual snapshots are kept until they are deleted, and storage that exceeds the free allowance for the provisioned database storage is charged. Deleting snapshots that are no longer needed removes the cost.",
+   "optionNotes": {
+    "A": "A longer retention increases the number of stored backups, which raises the cost.",
+    "B": "Copies add storage in another Region and the cost grows.",
+    "D": "Snapshots cannot be converted into replicas, and replicas cost more."
+   }
+  },
+  {
+   "id": "q18",
+   "domain": "resilient",
+   "topic": "Kinesis Data Firehose failed record backup",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company uses Amazon Data Firehose to deliver JSON events to an Amazon OpenSearch Service domain. When the domain is unavailable or rejects a document, the events are lost after the retry period, and the company cannot analyze the failures. The company wants to keep every event that could not be delivered, without writing code. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Increase the buffer interval of the delivery stream to 15 minutes so that fewer batches are sent to the destination."
+    },
+    {
+     "id": "B",
+     "text": "Switch to a bigger OpenSearch instance so that no document is ever rejected."
+    },
+    {
+     "id": "C",
+     "text": "Turn off the retry setting so that failures are reported immediately and the stream keeps moving."
+    },
+    {
+     "id": "D",
+     "text": "Configure the delivery stream to back up failed documents to an S3 bucket."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "Firehose can back up documents that could not be delivered to the destination in an S3 bucket, so the events are kept and can be inspected or reprocessed later. No custom code is needed.",
+   "optionNotes": {
+    "A": "A longer buffer only changes how often data is delivered and does not keep failed events.",
+    "B": "A bigger instance cannot guarantee that no document is rejected, and mapping errors still occur.",
+    "C": "Turning off retries makes losses more likely and keeps nothing."
+   }
+  },
+  {
+   "id": "q19",
+   "domain": "secure",
+   "topic": "Attribute-based access control with tags",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company has 40 projects. Each project has its own Amazon EC2 instances that are tagged with Project=<name>, and each developer has an IAM role that is tagged with the same Project value. The company wants developers to start and stop only the instances of their own project, and it wants to avoid writing a separate IAM policy for every project when new projects are added. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Create one IAM policy per project and attach each one to the developers of that project."
+    },
+    {
+     "id": "B",
+     "text": "Give all developers the AmazonEC2FullAccess policy and ask them to touch only their own instances."
+    },
+    {
+     "id": "C",
+     "text": "Create one IAM policy that allows start and stop with a condition on the Project tags."
+    },
+    {
+     "id": "D",
+     "text": "Move each project to its own AWS account and give the developers access only to that account."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "Attribute-based access control uses tags in policy conditions. A single policy that compares aws:ResourceTag/Project with aws:PrincipalTag/Project works for every project, including new ones, as long as the tags are applied.",
+   "optionNotes": {
+    "A": "One policy per project is the maintenance that the company wants to avoid.",
+    "B": "Full access lets developers affect every instance, and trusting them is not an access control.",
+    "D": "Separate accounts for 40 projects is a much larger change than the requirement calls for."
+   }
+  },
+  {
+   "id": "q20",
+   "domain": "resilient",
+   "topic": "Amazon ECS service spread across Availability Zones",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company runs a containerized web service on Amazon ECS with the EC2 launch type. The service has six tasks behind an Application Load Balancer, and the cluster's instances are in three Availability Zones. During an Availability Zone failure test, most of the tasks were running on instances in the same zone, and the service lost most of its capacity. The company wants the tasks to be balanced across zones and instances. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Reduce the number of tasks so that they fit on one instance and use less capacity."
+    },
+    {
+     "id": "B",
+     "text": "Use the spread placement strategy on the availability zone attribute in the task placement configuration."
+    },
+    {
+     "id": "C",
+     "text": "Use the binpack placement strategy on memory so that the instances are filled completely."
+    },
+    {
+     "id": "D",
+     "text": "Move all of the instances into a single Availability Zone to keep the network latency low."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "The spread placement strategy places tasks evenly across the values of an attribute, such as Availability Zone. A zone failure then removes only a part of the tasks.",
+   "optionNotes": {
+    "A": "One instance is a single point of failure, and fewer tasks reduce the capacity.",
+    "C": "Binpack packs tasks onto as few instances as possible, which concentrates the tasks and increases the impact of a failure.",
+    "D": "A single zone removes the zone-level redundancy completely."
+   }
+  },
+  {
+   "id": "q21",
+   "domain": "secure",
+   "topic": "EC2 instance metadata service version 2",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A security review found that an application running on Amazon EC2 has a server-side request forgery (SSRF) vulnerability. An attacker could use it to make the instance call its own metadata endpoint and steal the temporary credentials of the instance role. The company wants to reduce this risk for all new and existing instances. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Require IMDSv2 on the instances, which uses session tokens that a simple SSRF request cannot obtain."
+    },
+    {
+     "id": "B",
+     "text": "Remove the IAM role from the instances and store long-term access keys on the disk instead."
+    },
+    {
+     "id": "C",
+     "text": "Block all outbound traffic from the instances in the network ACL."
+    },
+    {
+     "id": "D",
+     "text": "Turn on detailed monitoring so that the credentials are rotated every minute."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "IMDSv2 is session oriented and needs a PUT request that returns a token, and later requests must carry that token. Most SSRF attacks cannot do this, so requiring IMDSv2 reduces the risk of credential theft from the metadata service.",
+   "optionNotes": {
+    "B": "Long-term keys on disk are more dangerous than temporary credentials, and they can be stolen in the same way.",
+    "C": "Blocking all outbound traffic would break the application, and the metadata endpoint is link-local and not affected by network ACLs.",
+    "D": "Detailed monitoring only changes how often metrics are published and does not change the credential rotation."
+   }
+  },
+  {
+   "id": "q22",
+   "domain": "performance",
+   "topic": "ElastiCache Global Datastore",
+   "difficulty": "hard",
+   "selectCount": 1,
+   "text": "A company runs a global application with users in North America and Asia. The application uses Amazon ElastiCache for Redis in us-east-1 for session and profile data. Users in Asia experience high read latency because their reads travel to us-east-1. Writes can still go to us-east-1. The company wants local, low-latency reads in ap-southeast-1 and a Regional failover option for the cache. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Use an ElastiCache Global Datastore with a secondary cluster in ap-southeast-1 that serves local reads."
+    },
+    {
+     "id": "B",
+     "text": "Add more nodes to the cluster in us-east-1 for the Asian users."
+    },
+    {
+     "id": "C",
+     "text": "Create a separate cache in ap-southeast-1 and let it fill from misses."
+    },
+    {
+     "id": "D",
+     "text": "Switch to Memcached so the data is replicated between Regions."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "A Global Datastore replicates a Redis cluster to secondary clusters in other Regions with low latency. Applications read locally from the secondary cluster, and a secondary can be promoted for a Regional failover.",
+   "optionNotes": {
+    "B": "More nodes in us-east-1 do not move the data closer to Asian users.",
+    "C": "An empty independent cache starts with many misses, returns stale or different data, and has no replication or failover from the primary.",
+    "D": "Memcached does not replicate data between Regions."
+   }
+  },
+  {
+   "id": "q23",
+   "domain": "performance",
+   "topic": "EC2 hibernation for faster warm starts",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company runs a Java application on Amazon EC2 that loads a very large in-memory cache at startup, which takes about 20 minutes. Developers stop the instances every evening to save money and start them again in the morning, and they wait for the cache to be rebuilt each time. The company wants the application to be ready quickly after the instances start, with the in-memory state preserved. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Reduce the instance size so that the cache is smaller and loads sooner."
+    },
+    {
+     "id": "B",
+     "text": "Terminate the instances and launch new ones from the same AMI every morning, and warm the cache again."
+    },
+    {
+     "id": "C",
+     "text": "Enable hibernation and hibernate the instances in the evening, so the memory is saved to the encrypted root volume."
+    },
+    {
+     "id": "D",
+     "text": "Add a second instance that runs all night to keep a copy of the cache."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "Hibernation saves the contents of memory to the root EBS volume and restores it when the instance starts, so processes resume where they left off and the cache does not have to be rebuilt. The company pays only for storage while the instance is hibernated.",
+   "optionNotes": {
+    "A": "A smaller instance reduces capacity and does not preserve the cache.",
+    "B": "New instances start with an empty memory and have to rebuild the cache again.",
+    "D": "A second instance running all night costs money and does not remove the rebuild time of the stopped instances."
+   }
+  },
+  {
+   "id": "q24",
+   "domain": "resilient",
+   "topic": "CloudFormation change sets and rollback",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company updates a production environment by using AWS CloudFormation. A previous update modified a critical resource in an unexpected way and caused an outage. The company wants to preview the changes before an update is applied, and to have the stack return to its previous working state automatically if an update fails. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Delete the stack and create it again for each update."
+    },
+    {
+     "id": "B",
+     "text": "Use change sets to preview the changes, and keep rollback on failure enabled."
+    },
+    {
+     "id": "C",
+     "text": "Edit the resources by hand in the console and update the template later."
+    },
+    {
+     "id": "D",
+     "text": "Disable rollback so that the failed resources can be examined."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "A change set shows which resources will be added, modified, or replaced before the update is run. By default, CloudFormation rolls a failed stack update back to the last known good state.",
+   "optionNotes": {
+    "A": "Deleting and recreating the stack causes downtime and data loss for production resources.",
+    "C": "Manual edits cause drift between the template and the resources and give no preview or rollback.",
+    "D": "Disabling rollback leaves the stack in a failed state, which is the opposite of the requirement."
+   }
+  },
+  {
+   "id": "q25",
+   "domain": "performance",
+   "topic": "Aurora Global Database write forwarding",
+   "difficulty": "hard",
+   "selectCount": 1,
+   "text": "A company runs an Amazon Aurora MySQL global database with a primary cluster in us-east-1 and a secondary cluster in eu-west-1. Applications in Europe read from the local secondary cluster, but they must also occasionally write. Currently, they connect to the primary cluster in the United States for writes, which adds latency and requires two connection configurations. The company wants the European applications to use only the local cluster endpoint, without custom routing code. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Promote the secondary cluster to a standalone cluster and replicate in both directions."
+    },
+    {
+     "id": "B",
+     "text": "Add an Amazon ElastiCache cluster in Europe and write the data to it first."
+    },
+    {
+     "id": "C",
+     "text": "Create a second global database with the primary in eu-west-1 and merge the data by hand."
+    },
+    {
+     "id": "D",
+     "text": "Enable write forwarding on the secondary cluster, so its writes are forwarded to the primary."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "Write forwarding lets applications that are connected to a secondary cluster in an Aurora global database send write statements to it. The secondary forwards them to the primary, so the applications can use a single local endpoint.",
+   "optionNotes": {
+    "A": "A standalone cluster is no longer part of the global database, and Aurora does not offer two-way replication between independent clusters.",
+    "B": "A cache is not a durable store for the writes and would need custom code to move the data to the database.",
+    "C": "Two global databases need manual merging, which is error-prone and is not a supported replication design."
+   }
+  },
+  {
+   "id": "q26",
+   "domain": "resilient",
+   "topic": "ECS blue/green deployments with CodeDeploy",
+   "difficulty": "hard",
+   "selectCount": 2,
+   "text": "A company runs an Amazon ECS service on AWS Fargate behind an Application Load Balancer. The company wants to deploy a new task definition version by starting the new tasks in a separate target group, testing them through a test listener, and shifting production traffic only after the tests pass. The company also wants the ability to return the traffic to the old tasks quickly if there is a problem. Which combination of steps meets these requirements? (Choose two.)",
+   "options": [
+    {
+     "id": "A",
+     "text": "Use the rolling update deployment type, which replaces all tasks in place without a second target group."
+    },
+    {
+     "id": "B",
+     "text": "Configure the ECS service to use the AWS CodeDeploy blue/green deployment type."
+    },
+    {
+     "id": "C",
+     "text": "Create two target groups for the load balancer, and a production listener and a test listener that CodeDeploy switches between the target groups."
+    },
+    {
+     "id": "D",
+     "text": "Stop the service, update the task definition, and start the service again."
+    },
+    {
+     "id": "E",
+     "text": "Create a new load balancer and change the DNS record after the deployment finishes."
+    }
+   ],
+   "correct": [
+    "B",
+    "C"
+   ],
+   "explanation": "ECS supports a blue/green deployment type that is run by CodeDeploy. It uses two target groups and listeners, so the green tasks can be tested on a test listener and traffic is shifted to them afterward, with a quick way back to the blue tasks.",
+   "optionNotes": {
+    "A": "A rolling update replaces tasks in place and does not provide a separate set of tasks that can be tested before the traffic shift.",
+    "D": "Stopping the service causes downtime and does not allow testing of the new version in parallel.",
+    "E": "A new load balancer and a DNS change add delay because of DNS caching, and they are more work than the blue/green deployment type."
+   }
+  },
+  {
+   "id": "q27",
+   "domain": "cost",
+   "topic": "AWS Pricing Calculator for planning",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company is planning a new workload on AWS and wants to estimate the monthly cost of the architecture, including EC2 instances, an RDS database, S3 storage, and data transfer, before deploying anything. The company wants to compare the estimates of different options. Which tool should the company use?",
+   "options": [
+    {
+     "id": "A",
+     "text": "AWS Cost Explorer"
+    },
+    {
+     "id": "B",
+     "text": "AWS Pricing Calculator"
+    },
+    {
+     "id": "C",
+     "text": "AWS Budgets"
+    },
+    {
+     "id": "D",
+     "text": "AWS Trusted Advisor"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "AWS Pricing Calculator estimates the cost of AWS services and architectures before they are deployed, and it lets a company compare options by changing the configuration.",
+   "optionNotes": {
+    "A": "Cost Explorer analyzes costs that were already incurred and forecasts from existing usage.",
+    "C": "Budgets tracks actual and forecast spending against a limit and does not estimate a new architecture.",
+    "D": "Trusted Advisor checks existing resources and gives recommendations, and it does not estimate a new workload."
+   }
+  },
+  {
+   "id": "q28",
+   "domain": "performance",
+   "topic": "AWS AppSync for GraphQL APIs",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company is building a mobile app that shows data from several backends: an Amazon DynamoDB table, an AWS Lambda function, and an Amazon OpenSearch Service domain. The app developers want to fetch exactly the fields they need from all of these sources in a single request, and they want real-time updates to be pushed to the clients. The company wants a managed service. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Amazon API Gateway REST API with one resource per backend."
+    },
+    {
+     "id": "B",
+     "text": "Amazon SQS with one queue for each backend."
+    },
+    {
+     "id": "C",
+     "text": "AWS AppSync with a GraphQL API and resolvers for each data source."
+    },
+    {
+     "id": "D",
+     "text": "Amazon CloudFront with each backend as an origin."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "AppSync is a managed GraphQL service. Clients choose the fields in a single request, resolvers connect to data sources such as DynamoDB, Lambda, and OpenSearch, and subscriptions push real-time updates.",
+   "optionNotes": {
+    "A": "A REST API would need several calls with fixed responses and has no field selection or built-in subscriptions.",
+    "B": "Queues are for asynchronous messaging and do not return data to a mobile app in a request.",
+    "D": "CloudFront caches and delivers content from origins and does not combine data from different backends into one response."
+   }
+  },
+  {
+   "id": "q29",
+   "domain": "cost",
+   "topic": "Deleting idle load balancers",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A cost review found that an AWS account has many Application Load Balancers that have no registered targets and have received no requests for months. They were created for projects that ended. The company wants to remove this unnecessary cost with the least risk. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Delete the load balancers that have no targets and no traffic, after confirming with the owners."
+    },
+    {
+     "id": "B",
+     "text": "Change the load balancers to a larger type so that they cost less, because larger types have a lower hourly price."
+    },
+    {
+     "id": "C",
+     "text": "Attach more targets to each load balancer to use the capacity that the company is already paying for every hour."
+    },
+    {
+     "id": "D",
+     "text": "Purchase Reserved Instances to cover the load balancers and lower the hourly price of the load balancers."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "Load balancers are charged by the hour and for the capacity that they use, even when they have no traffic. Deleting those that are idle removes the charges, and checking with the owners reduces the risk.",
+   "optionNotes": {
+    "B": "There is no larger type that costs less, and the load balancers are not needed.",
+    "C": "Adding targets increases the cost and does not serve any purpose for the ended projects.",
+    "D": "Reserved Instances apply to EC2 and some database services, and not to load balancers."
+   }
+  },
+  {
+   "id": "q30",
+   "domain": "secure",
+   "topic": "CloudWatch Logs data protection policies",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "Application logs in Amazon CloudWatch Logs sometimes contain customer email addresses and credit card numbers because of a logging mistake in the application. The security team wants to detect and mask such sensitive data in the log events automatically, without changing the application code. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Create a CloudWatch Logs data protection policy with managed data identifiers to audit and mask the data."
+    },
+    {
+     "id": "B",
+     "text": "Reduce the retention period of the log groups to one day so that sensitive data is not kept for long."
+    },
+    {
+     "id": "C",
+     "text": "Export all logs to Amazon S3 every night and delete them from CloudWatch."
+    },
+    {
+     "id": "D",
+     "text": "Turn off logging in the application so that no data is written, and ask the developers to fix the mistake."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "Data protection policies scan the log events for sensitive data with managed data identifiers, such as email addresses and card numbers. They can generate findings and mask the matched data for users who do not have unmask permission.",
+   "optionNotes": {
+    "B": "A short retention reduces the time that the data is stored but does not detect or mask it while it is there.",
+    "C": "Exporting the logs moves the sensitive data to another place and does not mask it.",
+    "D": "Turning off logging removes the operational data that the team needs and does not fix the mistake."
+   }
+  },
+  {
+   "id": "q31",
+   "domain": "cost",
+   "topic": "CloudWatch Logs Infrequent Access class",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company sends large volumes of application logs to Amazon CloudWatch Logs. Some log groups are used only for occasional investigation and for audit, and they do not need metric filters, subscriptions, or alarms. The company wants to reduce the ingestion cost of these log groups and still search them with Logs Insights. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Delete the log groups and keep the logs only on the instances."
+    },
+    {
+     "id": "B",
+     "text": "Create the log groups with the Infrequent Access log class."
+    },
+    {
+     "id": "C",
+     "text": "Increase the retention period of the log groups to ten years."
+    },
+    {
+     "id": "D",
+     "text": "Send all of the logs to an Amazon Kinesis data stream."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "The Infrequent Access log class has a lower ingestion price and supports querying with CloudWatch Logs Insights. It does not support some features, such as metric filters and subscription filters, which these log groups do not need.",
+   "optionNotes": {
+    "A": "Logs that live only on the instances can be lost and cannot be searched in a central place.",
+    "C": "A longer retention adds storage cost and does not lower the ingestion price.",
+    "D": "A data stream adds its own charges and does not replace log search."
+   }
+  },
+  {
+   "id": "q32",
+   "domain": "cost",
+   "topic": "Minimum storage duration charges",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company writes temporary data files to Amazon S3 that are deleted after about 10 days. A new lifecycle rule moves all new objects to S3 Standard-Infrequent Access on day 1 to save money, but the storage bill went up. The company wants to understand and fix the problem. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Move the objects to Glacier Deep Archive on day 1, because it has the lowest price."
+    },
+    {
+     "id": "B",
+     "text": "Move the objects to S3 One Zone-IA on day 1, because it has no minimum duration."
+    },
+    {
+     "id": "C",
+     "text": "Keep the temporary objects in S3 Standard, because the infrequent access classes have a 30-day minimum charge."
+    },
+    {
+     "id": "D",
+     "text": "Enable S3 Versioning so that deleted objects are kept at a lower price."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "S3 Standard-IA and One Zone-IA charge for a minimum of 30 days of storage, and the transition requests add costs. For objects that live for only about 10 days, the minimum duration charge makes the infrequent access classes more expensive than Standard.",
+   "optionNotes": {
+    "A": "Deep Archive has a minimum duration of 180 days, which would cost much more for objects that are deleted after 10 days.",
+    "B": "One Zone-IA also has a 30-day minimum storage duration charge.",
+    "D": "Versioning keeps the deleted versions, which adds storage cost."
+   }
+  },
+  {
+   "id": "q33",
+   "domain": "secure",
+   "topic": "AWS Organizations tag policies",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company wants all resources in its AWS accounts to use the same tag key and values for the cost center, for example CostCenter with values such as CC-100 and CC-200. The tags are written in many different ways today, such as costcenter, Cost-Center, and CC100. The company wants to define the standard centrally and to report resources that do not follow it. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Create a tag policy for the allowed keys and values, and use its compliance reports."
+    },
+    {
+     "id": "B",
+     "text": "Ask each team to correct the tags by hand every year, and review the results in a yearly meeting."
+    },
+    {
+     "id": "C",
+     "text": "Create a CloudWatch alarm that sends an email to the team when a tag changes."
+    },
+    {
+     "id": "D",
+     "text": "Delete all existing tags and let the teams create new ones with any key they like."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "A tag policy standardizes tag keys and values across the accounts of an organization, and it provides compliance reporting for resources whose tags do not follow the policy.",
+   "optionNotes": {
+    "B": "A yearly manual correction does not enforce a standard and leaves long periods of inconsistent tags.",
+    "C": "Alarms do not define standards and do not check tag values against a policy.",
+    "D": "Deleting the tags removes information, and free-form tags are the problem that the company wants to solve."
+   }
+  },
+  {
+   "id": "q34",
+   "domain": "resilient",
+   "topic": "Highly available hybrid DNS with Route 53 Resolver endpoints",
+   "difficulty": "hard",
+   "selectCount": 1,
+   "text": "A company has a hybrid environment. On-premises servers must resolve private hosted zone names in a VPC, and instances in the VPC must resolve names of the on-premises domain corp.example.com. The company needs both directions of resolution to remain available if an Availability Zone fails. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Create Resolver inbound and outbound endpoints in two zones, with a forwarding rule for corp.example.com."
+    },
+    {
+     "id": "B",
+     "text": "Create one inbound endpoint with one IP address and edit the hosts file of each server."
+    },
+    {
+     "id": "C",
+     "text": "Copy the private hosted zone records to the on-premises DNS servers by hand each month."
+    },
+    {
+     "id": "D",
+     "text": "Create a public hosted zone for the VPC names and publish them on the internet so that the servers can resolve them."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "An inbound endpoint lets on-premises resolvers query the VPC's DNS, and an outbound endpoint with a forwarding rule sends queries for the on-premises domain to the on-premises DNS servers. Giving each endpoint IP addresses in at least two zones keeps resolution available if a zone fails.",
+   "optionNotes": {
+    "B": "One IP address is a single point of failure, and hosts files do not scale and become stale.",
+    "C": "A manual copy goes out of date and has no resolution from the VPC to the on-premises domain.",
+    "D": "A public hosted zone exposes the private names on the internet and does not solve the resolution of on-premises names."
+   }
+  },
+  {
+   "id": "q35",
+   "domain": "performance",
+   "topic": "Lambda Kinesis parallelization factor",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "An AWS Lambda function processes records from a Kinesis data stream with four shards. The function runs for a long time on each batch, and the iterator age metric keeps growing, which means that the function falls behind. The company must keep the order of records within each partition key. Which solution reduces the lag with the least change?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Increase the retention period of the stream to seven days so that the function has more time to catch up."
+    },
+    {
+     "id": "B",
+     "text": "Convert the Lambda function to a program that runs on a single large EC2 instance and reads the stream."
+    },
+    {
+     "id": "C",
+     "text": "Increase the parallelization factor of the event source mapping, so Lambda processes several batches per shard."
+    },
+    {
+     "id": "D",
+     "text": "Add an SQS queue between the stream and the function so that the batches can be processed more slowly."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "By default, Lambda processes one batch at a time per shard. A higher parallelization factor, up to 10, processes several batches per shard at once while keeping the order for each partition key.",
+   "optionNotes": {
+    "A": "Longer retention keeps data longer and does not reduce the lag.",
+    "B": "One instance would be a large rewrite and would not scale as well as the managed mapping.",
+    "D": "A queue adds a hop and a cost, and it would not keep the order of the records."
+   }
+  },
+  {
+   "id": "q36",
+   "domain": "cost",
+   "topic": "OpenSearch UltraWarm for older logs",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company stores 60 days of application logs in an Amazon OpenSearch Service domain on hot data nodes. Only the logs from the last 7 days are searched often. The older logs are searched rarely, but must stay searchable, and the cost of the hot nodes is high because of the amount of data. The company wants to lower the cost while keeping all logs searchable. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Delete all logs older than 7 days and rely on the application to recreate them."
+    },
+    {
+     "id": "B",
+     "text": "Move the older indexes to UltraWarm storage by using an index state management policy."
+    },
+    {
+     "id": "C",
+     "text": "Double the number of hot data nodes so that each node has less data."
+    },
+    {
+     "id": "D",
+     "text": "Export the older logs to a spreadsheet and search them there."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "UltraWarm stores read-only data on Amazon S3 with caching at a much lower cost than hot nodes, while the data stays searchable in OpenSearch. An index state management policy can move older indexes to UltraWarm automatically.",
+   "optionNotes": {
+    "A": "Deleting the logs breaks the requirement that older logs stay searchable, and the logs cannot be recreated.",
+    "C": "More hot nodes increase the cost and do not reduce the amount of stored data.",
+    "D": "Spreadsheets cannot hold this amount of data, and the logs would no longer be searchable in OpenSearch."
+   }
+  },
+  {
+   "id": "q37",
+   "domain": "secure",
+   "topic": "SAML federation with an on-premises identity provider",
+   "difficulty": "hard",
+   "selectCount": 3,
+   "text": "A company uses Active Directory Federation Services (AD FS) as its identity provider. The company wants employees to use their corporate sign-in to reach the AWS Management Console and to run AWS CLI commands in one AWS account, without creating IAM users. Which combination of steps meets these requirements? (Choose three.)",
+   "options": [
+    {
+     "id": "A",
+     "text": "Create an IAM user for every employee and set the same password as in Active Directory."
+    },
+    {
+     "id": "B",
+     "text": "Create a SAML identity provider in IAM by using the metadata document from AD FS."
+    },
+    {
+     "id": "C",
+     "text": "Create an IAM role that trusts the SAML provider and has the permissions that employees need."
+    },
+    {
+     "id": "D",
+     "text": "Share the root user password with the employee groups for the first sign-in."
+    },
+    {
+     "id": "E",
+     "text": "Configure AD FS with a relying party trust for AWS and claim rules that map the user and the role to the SAML assertion."
+    },
+    {
+     "id": "F",
+     "text": "Disable SAML and store employees' passwords in an Amazon S3 bucket."
+    }
+   ],
+   "correct": [
+    "B",
+    "C",
+    "E"
+   ],
+   "explanation": "SAML federation needs an IAM identity provider created from the IdP metadata, an IAM role with a trust policy for that provider, and the IdP configuration that issues assertions with the role mapping. Employees then get temporary credentials without IAM users.",
+   "optionNotes": {
+    "A": "IAM users with synchronized passwords are exactly what federation avoids, and it adds long-term credentials to manage.",
+    "D": "The root password gives full access and must never be shared.",
+    "F": "Storing passwords in a bucket is insecure and unrelated to federation."
+   }
+  },
+  {
+   "id": "q38",
+   "domain": "performance",
+   "topic": "SQS long polling",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "An application reads messages from an Amazon SQS queue by calling ReceiveMessage in a loop with the default settings. The queue is empty most of the time, so most calls return nothing. This creates a large number of empty responses, and messages sometimes arrive late at the consumer. The company wants to reduce the number of empty responses and to receive messages as soon as they arrive. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Reduce the visibility timeout of the queue to one second so that messages return to the queue sooner."
+    },
+    {
+     "id": "B",
+     "text": "Enable long polling by setting the receive message wait time to 20 seconds."
+    },
+    {
+     "id": "C",
+     "text": "Increase the message retention period of the queue so that messages are kept for several more days."
+    },
+    {
+     "id": "D",
+     "text": "Call ReceiveMessage more often in a tight loop so that new messages are found as fast as possible."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "Long polling makes ReceiveMessage wait until a message is available or the wait time ends. It returns messages as soon as they arrive and reduces the number of empty responses and the cost.",
+   "optionNotes": {
+    "A": "The visibility timeout controls how long a received message is hidden, not how receive calls behave when the queue is empty.",
+    "C": "Retention controls how long messages are stored and has no effect on empty responses.",
+    "D": "More frequent calls increase the number of empty responses and the cost."
+   }
+  },
+  {
+   "id": "q39",
+   "domain": "resilient",
+   "topic": "Cross-Region automated backups for RDS",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company runs an Amazon RDS for PostgreSQL database in us-east-1 with automated backups. A disaster recovery requirement states that the company must be able to restore the database to a point in time in us-west-2 if us-east-1 is unavailable. The company wants to avoid running a standby instance in the second Region during normal operations. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Copy a manual snapshot to us-west-2 once a month."
+    },
+    {
+     "id": "B",
+     "text": "Create a read replica in us-west-2 and keep it running all the time."
+    },
+    {
+     "id": "C",
+     "text": "Keep the backups in us-east-1 only and ask AWS Support to move them when needed."
+    },
+    {
+     "id": "D",
+     "text": "Enable cross-Region automated backup replication to us-west-2 for the DB instance."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "Cross-Region automated backup replication copies the snapshots and the transaction logs to another Region. The company can then restore to a point in time there, without running a standby instance.",
+   "optionNotes": {
+    "A": "Monthly snapshots would lose up to a month of data and do not allow a point-in-time restore.",
+    "B": "A running replica is a standby instance, which the company wants to avoid for cost reasons.",
+    "C": "Backups in an unavailable Region cannot be moved on request, and support does not provide this service."
+   }
+  },
+  {
+   "id": "q40",
+   "domain": "performance",
+   "topic": "Application Load Balancer slow start mode",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company runs a Java web application behind an Application Load Balancer. When new instances are added by Auto Scaling, they receive a full share of requests immediately, and their response times and error rates are high for the first minutes while the application warms up its caches. The company wants new targets to receive traffic gradually. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Reduce the health check interval to five seconds so that new targets are marked healthy much sooner."
+    },
+    {
+     "id": "B",
+     "text": "Switch the target group to a different protocol so that the connections are set up more quickly."
+    },
+    {
+     "id": "C",
+     "text": "Remove the load balancer and use DNS round robin to spread the traffic across all of the instances."
+    },
+    {
+     "id": "D",
+     "text": "Enable slow start mode on the target group with a warm-up duration."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "Slow start mode gives a newly registered target a linearly increasing share of requests during a warm-up period. This gives the application time to warm up before it receives its full share.",
+   "optionNotes": {
+    "A": "A shorter interval marks targets healthy or unhealthy sooner and does not control the share of traffic that a new target gets.",
+    "B": "The protocol does not control how fast traffic ramps up to a new target.",
+    "C": "DNS round robin has no health checks or ramp-up, and it would not warm up new instances."
+   }
+  },
+  {
+   "id": "q41",
+   "domain": "cost",
+   "topic": "Reducing data transfer out with CloudFront compression",
+   "difficulty": "medium",
+   "selectCount": 2,
+   "text": "A company serves a large amount of text-based content, such as HTML, JSON, and JavaScript, directly from Amazon EC2 instances to users on the internet. The data transfer out charges are high, and page loads are slow for users on slow networks. The company wants to reduce the data transfer cost and improve the load times. Which combination of steps meets these requirements? (Choose two.)",
+   "options": [
+    {
+     "id": "A",
+     "text": "Put an Amazon CloudFront distribution in front of the instances to cache the content at the edge locations."
+    },
+    {
+     "id": "B",
+     "text": "Disable caching in CloudFront so that every request reaches the origin."
+    },
+    {
+     "id": "C",
+     "text": "Enable automatic compression in CloudFront, so that CloudFront serves gzip or Brotli compressed responses to clients that support them."
+    },
+    {
+     "id": "D",
+     "text": "Move the instances to a larger instance type so that they send data faster."
+    },
+    {
+     "id": "E",
+     "text": "Convert all of the text responses to uncompressed images."
+    }
+   ],
+   "correct": [
+    "A",
+    "C"
+   ],
+   "explanation": "CloudFront caches content close to users, and its data transfer out has a lower price than data transfer from EC2. Compression reduces the number of bytes that are transferred for text content, which lowers the transfer cost and speeds up page loads.",
+   "optionNotes": {
+    "B": "Without caching, the requests would still reach the origin and the transfer from EC2 would continue.",
+    "D": "A larger instance does not reduce the amount of data that is transferred.",
+    "E": "Uncompressed images are larger than compressed text and would increase the amount of data."
+   }
+  },
+  {
+   "id": "q42",
+   "domain": "secure",
+   "topic": "GuardDuty Malware Protection for EC2",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "Amazon GuardDuty reports suspicious behavior on an Amazon EC2 instance that suggests malware. The security team wants to scan the instance's attached EBS volumes for malware without installing agents and without affecting the performance of the running instance. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Install an antivirus agent on the instance and run a full scan during business hours."
+    },
+    {
+     "id": "B",
+     "text": "Use GuardDuty Malware Protection for EC2, which scans snapshots of the EBS volumes after a finding."
+    },
+    {
+     "id": "C",
+     "text": "Stop the instance and attach its volumes to the production database server for scanning."
+    },
+    {
+     "id": "D",
+     "text": "Run an Amazon Inspector network reachability scan on the instance."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "GuardDuty Malware Protection for EC2 creates replica EBS volumes from snapshots and scans them for malware. It needs no agents and does not use the resources of the running instance.",
+   "optionNotes": {
+    "A": "An agent has to be installed, and a full scan uses the CPU and disk of the production instance.",
+    "C": "Attaching suspect volumes to a production server could spread the malware and is a risky process.",
+    "D": "A network reachability scan checks which ports can be reached and does not look for malware on disks."
+   }
+  },
+  {
+   "id": "q43",
+   "domain": "secure",
+   "topic": "AWS WAF logging for analysis",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company uses AWS WAF with an Application Load Balancer. After a series of blocked requests, the security team wants to analyze the full details of the requests that were allowed and blocked, including the headers and the rule that matched, and to keep the data for later investigation at low cost. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Look at the AWS WAF sampled requests in the console every day."
+    },
+    {
+     "id": "B",
+     "text": "Enable VPC Flow Logs for the load balancer's subnets."
+    },
+    {
+     "id": "C",
+     "text": "Enable AWS WAF logging to S3 through Firehose, and query the logs with Athena."
+    },
+    {
+     "id": "D",
+     "text": "Enable CloudTrail data events for the web ACL and read the events in the CloudTrail console."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "WAF logging records detailed information about each request that is inspected, including headers and the matching rule. Delivering the logs to S3 through Firehose allows low-cost storage and querying with Athena.",
+   "optionNotes": {
+    "A": "Sampled requests are a small recent sample and not a complete record.",
+    "B": "Flow logs do not include HTTP headers or WAF rule information.",
+    "D": "CloudTrail records changes to the WAF configuration and not the requests that WAF inspects."
+   }
+  },
+  {
+   "id": "q44",
+   "domain": "performance",
+   "topic": "S3 Multi-Region Access Points",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company stores the same data in Amazon S3 buckets in us-east-1, eu-west-1, and ap-southeast-1, with replication between them. Applications run in all three Regions. The company wants each application to read and write by using a single global endpoint and to be routed automatically over the AWS network to the closest bucket, to reduce latency. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Create an S3 Multi-Region Access Point that includes the three buckets."
+    },
+    {
+     "id": "B",
+     "text": "Create a Route 53 simple record that lists the three bucket website endpoints."
+    },
+    {
+     "id": "C",
+     "text": "Enable S3 Transfer Acceleration on one bucket and tell all applications to use it."
+    },
+    {
+     "id": "D",
+     "text": "Create an Application Load Balancer in front of the three buckets."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "An S3 Multi-Region Access Point provides a single global endpoint for buckets in several Regions and routes requests to the closest bucket over the AWS global network, which reduces latency.",
+   "optionNotes": {
+    "B": "A simple record returns all of the values and does not route to the closest bucket or support S3 API requests.",
+    "C": "Transfer Acceleration speeds up transfers to one bucket and does not choose between buckets in different Regions.",
+    "D": "A load balancer cannot use S3 buckets as targets in this way."
+   }
+  },
+  {
+   "id": "q45",
+   "domain": "secure",
+   "topic": "CloudTrail Insights",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A security team wants to be alerted when the account shows an unusual pattern of write API activity, such as a sudden rise in the number of calls that create IAM resources or launch instances, compared with the normal rate in the account. The team wants a CloudTrail feature that detects this automatically. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Enable CloudTrail data events for every Amazon S3 bucket."
+    },
+    {
+     "id": "B",
+     "text": "Enable CloudTrail Insights events on the trail for write management events."
+    },
+    {
+     "id": "C",
+     "text": "Create a CloudTrail trail in every Region without any other setting."
+    },
+    {
+     "id": "D",
+     "text": "Enable log file integrity validation on the trail."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "CloudTrail Insights analyzes management events to find unusual activity, such as a sudden increase in the call rate, compared with the normal pattern, and it records Insights events that can start alerts.",
+   "optionNotes": {
+    "A": "Data events record object-level activity and do not detect unusual patterns of management calls.",
+    "C": "A trail records events but does not analyze them for unusual patterns by itself.",
+    "D": "Integrity validation shows whether log files were changed and does not detect unusual API rates."
+   }
+  },
+  {
+   "id": "q46",
+   "domain": "secure",
+   "topic": "GuardDuty S3 Protection",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company stores sensitive documents in many Amazon S3 buckets. The security team wants to detect suspicious access to the data, such as large downloads from an unusual location or API calls from a known malicious IP address, without setting up custom log analysis. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Enable S3 Versioning on all buckets and compare the versions every week."
+    },
+    {
+     "id": "B",
+     "text": "Turn on S3 server access logging and read the log files by hand."
+    },
+    {
+     "id": "C",
+     "text": "Make the buckets public so that suspicious access can be seen in the access reports."
+    },
+    {
+     "id": "D",
+     "text": "Enable GuardDuty with S3 Protection, which analyzes S3 events for suspicious activity."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "GuardDuty S3 Protection monitors S3 data events and generates findings for suspicious activity, such as access from malicious IP addresses or unusual patterns. It needs no custom analysis.",
+   "optionNotes": {
+    "A": "Versions show changes to objects and not who accessed them or from where.",
+    "B": "Reading raw log files by hand is a lot of work and does not detect suspicious patterns automatically.",
+    "C": "Public buckets expose the data and do not provide threat detection."
+   }
+  },
+  {
+   "id": "q47",
+   "domain": "resilient",
+   "topic": "Auto Scaling Availability Zone rebalancing",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "An Auto Scaling group has instances in three Availability Zones. After an Availability Zone had a temporary issue, most of the instances ended up running in the other two zones. The company wants the group to restore an even distribution across the zones automatically after the zone recovers. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Disable the Availability Zone rebalancing process so that instances do not move."
+    },
+    {
+     "id": "B",
+     "text": "Keep the AZRebalance process enabled, so that the group launches instances in the under-represented zone."
+    },
+    {
+     "id": "C",
+     "text": "Set the maximum size of the group to one so that only one instance runs and the zones need no balancing."
+    },
+    {
+     "id": "D",
+     "text": "Remove two of the subnets so that all the instances are in one zone."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "The AZRebalance process keeps the instances evenly distributed across the enabled Availability Zones. When a zone recovers, Auto Scaling launches instances there and terminates instances in the other zones to rebalance the group.",
+   "optionNotes": {
+    "A": "Disabling the process leaves the imbalance in place and makes the group less resilient.",
+    "C": "One instance has no redundancy and the capacity would be too small.",
+    "D": "One zone removes the protection against a zone failure."
+   }
+  },
+  {
+   "id": "q48",
+   "domain": "secure",
+   "topic": "Encrypted EBS volumes with Auto Scaling and a customer managed key",
+   "difficulty": "hard",
+   "selectCount": 1,
+   "text": "A company uses an AMI with an encrypted EBS snapshot that is encrypted by using a customer managed KMS key. An Auto Scaling group launches instances from this AMI. The instances never reach the running state, and the scaling activity shows the error Client.InvalidKMSKey.InvalidState and access denied errors for the key. Manual launches by an administrator work. The company wants to fix the problem and follow least privilege. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Disable encryption on the snapshot and create a new, unencrypted AMI."
+    },
+    {
+     "id": "B",
+     "text": "Attach the AdministratorAccess policy to the instance profile that the instances use."
+    },
+    {
+     "id": "C",
+     "text": "Update the key policy to let the Auto Scaling service-linked role use the key and create grants."
+    },
+    {
+     "id": "D",
+     "text": "Delete the customer managed key and let EC2 choose an AWS owned key."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "Auto Scaling launches instances with its service-linked role, AWSServiceRoleForAutoScaling. For a customer managed key, the key policy must allow this role to use the key and to create grants, so that the volumes can be created and attached.",
+   "optionNotes": {
+    "A": "Removing the encryption violates the requirement and does not explain the key access error.",
+    "B": "The instance profile is used by the software on the instance. It is not used by Auto Scaling to create volumes and it would grant far too much access.",
+    "D": "Deleting the key would make the encrypted snapshot unusable and the data unrecoverable."
+   }
+  },
+  {
+   "id": "q49",
+   "domain": "resilient",
+   "topic": "OpenSearch Service with Multi-AZ zone awareness",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company runs an Amazon OpenSearch Service domain with three data nodes in a single Availability Zone for a production search application. When the zone had an issue, the search was unavailable. The company wants the domain to stay available if one Availability Zone fails. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Add more data nodes to the same Availability Zone so that the domain has more capacity."
+    },
+    {
+     "id": "B",
+     "text": "Take a manual snapshot every week and restore it after a failure."
+    },
+    {
+     "id": "C",
+     "text": "Move the data nodes to a larger instance type in the same Availability Zone."
+    },
+    {
+     "id": "D",
+     "text": "Configure Multi-AZ with zone awareness, with data nodes and replica shards in at least two zones."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "With zone awareness, OpenSearch Service distributes the data nodes across Availability Zones and places replica shards in different zones from the primary shards. The domain stays available when one zone fails.",
+   "optionNotes": {
+    "A": "More nodes in the same zone still fail together with that zone.",
+    "B": "Restoring a snapshot takes time and causes an outage, so it is not high availability.",
+    "C": "A larger instance type in the same zone does not protect against a zone failure."
+   }
+  },
+  {
+   "id": "q50",
+   "domain": "performance",
+   "topic": "Amazon Redshift RA3 managed storage",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company runs a Redshift cluster on dense compute nodes. The amount of data grows quickly, but the compute needs stay the same, and the company keeps adding nodes just to get more storage. The company wants to scale storage independently of compute. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Migrate the cluster to RA3 nodes, whose managed storage scales separately from compute."
+    },
+    {
+     "id": "B",
+     "text": "Add more dense compute nodes whenever the disk is full, and resize the cluster again when it fills up."
+    },
+    {
+     "id": "C",
+     "text": "Move the data warehouse to a single Amazon EC2 instance with a larger disk."
+    },
+    {
+     "id": "D",
+     "text": "Delete the oldest data every week and keep only the most recent rows that the reports use."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "RA3 nodes use Redshift managed storage, which stores data on S3-backed storage and caches hot data locally. Storage grows without adding compute nodes, so the company can scale the two separately.",
+   "optionNotes": {
+    "B": "Adding nodes adds compute that the company does not need and raises the cost.",
+    "C": "One EC2 instance does not provide a data warehouse service and has limits for scale and availability.",
+    "D": "Deleting data removes information that the company probably needs."
+   }
+  },
+  {
+   "id": "q51",
+   "domain": "cost",
+   "topic": "Amazon Redshift Serverless for spiky workloads",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company runs a provisioned Amazon Redshift cluster for business intelligence. The analysts run queries only for a few hours on some days, and the cluster is idle most of the time but is paid for all the time. The workload is unpredictable and cannot be scheduled for a pause. The company wants to pay only when queries run, with automatic scaling and no cluster management. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Increase the cluster to a larger node count."
+    },
+    {
+     "id": "B",
+     "text": "Purchase reserved nodes for the cluster for three years to lower the hourly price of the nodes."
+    },
+    {
+     "id": "C",
+     "text": "Migrate to Redshift Serverless, which scales automatically and charges only while queries run."
+    },
+    {
+     "id": "D",
+     "text": "Move the data to an Amazon RDS instance that is running all the time and size it for the busiest day."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "Redshift Serverless provisions and scales capacity automatically, and it charges for the compute that is used while workloads run. It fits unpredictable and intermittent analytics without cluster management.",
+   "optionNotes": {
+    "A": "A larger cluster costs more and is still idle most of the time.",
+    "B": "A reservation commits to paying for the idle capacity for three years.",
+    "D": "RDS is a transactional database that is billed continuously and is not designed for this analytic workload."
+   }
+  },
+  {
+   "id": "q52",
+   "domain": "cost",
+   "topic": "Transient EMR clusters",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company runs an Apache Spark job on an Amazon EMR cluster that stays up around the clock. The job runs for 3 hours each night, and the cluster is idle for the other 21 hours. The input and output data are stored in Amazon S3. The company wants to reduce the cost of the cluster. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Add more core nodes so the job finishes in two hours and keep the cluster running."
+    },
+    {
+     "id": "B",
+     "text": "Create a transient cluster for each nightly run that ends when the job finishes."
+    },
+    {
+     "id": "C",
+     "text": "Convert the cluster to use only the largest instance type available, so that the job finishes much faster."
+    },
+    {
+     "id": "D",
+     "text": "Purchase a 3-year commitment for the nightly cluster without changing how it runs."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "A transient EMR cluster is created for a job and terminated when the job completes, so the company pays only for the hours that the cluster runs. The data is in S3, so nothing is lost when the cluster ends.",
+   "optionNotes": {
+    "A": "More nodes raise the hourly cost, and the cluster would still be idle most of the day.",
+    "C": "The largest instances cost more per hour and do not reduce the idle time.",
+    "D": "A commitment for a cluster that is idle 21 hours a day locks in the waste."
+   }
+  },
+  {
+   "id": "q53",
+   "domain": "resilient",
+   "topic": "Lambda reserved concurrency for isolation",
+   "difficulty": "hard",
+   "selectCount": 2,
+   "text": "Two AWS Lambda functions run in the same account and Region. A payment function is business critical and must always be able to run, and a report function is invoked in large bursts by a batch process. During bursts, the report function uses up most of the account's concurrency, and the payment function is throttled. Which combination of steps protects the payment function? (Choose two.)",
+   "options": [
+    {
+     "id": "A",
+     "text": "Increase the memory of the report function so that it finishes sooner."
+    },
+    {
+     "id": "B",
+     "text": "Set reserved concurrency for the payment function, which guarantees concurrency for it and prevents others from using it."
+    },
+    {
+     "id": "C",
+     "text": "Delete the report function and run the reports by hand."
+    },
+    {
+     "id": "D",
+     "text": "Set reserved concurrency on the report function to a limit that leaves enough account concurrency for the payment function."
+    },
+    {
+     "id": "E",
+     "text": "Move the payment function to a different Region without changing anything else."
+    }
+   ],
+   "correct": [
+    "B",
+    "D"
+   ],
+   "explanation": "Reserved concurrency sets aside a part of the account concurrency for a function and also acts as its maximum. Reserving it for the payment function guarantees its capacity, and capping the report function stops it from consuming the rest.",
+   "optionNotes": {
+    "A": "Faster completion helps a little but does not prevent a burst from using the whole concurrency.",
+    "C": "Deleting the function removes the business capability and is not needed.",
+    "E": "Another Region would have its own limits and requires a bigger change, and it does not address the cause."
+   }
+  },
+  {
+   "id": "q54",
+   "domain": "secure",
+   "topic": "Amazon Inspector for EC2 vulnerability scanning",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company runs hundreds of Amazon EC2 instances that were launched from many different AMIs. The security team wants to continuously scan the instances for known software vulnerabilities, such as outdated packages, and to see the findings ranked by severity. The company wants a managed service that does not need scheduled scans to be set up by hand. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "AWS Config managed rules that check the instance types and the AMI IDs"
+    },
+    {
+     "id": "B",
+     "text": "Amazon Inspector, with automatic scanning of the EC2 instances"
+    },
+    {
+     "id": "C",
+     "text": "Amazon Macie, with discovery jobs on the instance volumes"
+    },
+    {
+     "id": "D",
+     "text": "AWS Artifact reports that describe the compliance of the AMIs"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "Amazon Inspector automatically discovers EC2 instances and scans them continuously for software vulnerabilities and unintended network exposure. It produces findings that are ranked by a risk score.",
+   "optionNotes": {
+    "A": "Config rules check the configuration of resources and do not scan the software packages for vulnerabilities.",
+    "C": "Macie looks for sensitive data in S3 and does not scan instances for vulnerabilities.",
+    "D": "Artifact provides AWS compliance reports and does not scan a customer's instances."
+   }
+  },
+  {
+   "id": "q55",
+   "domain": "resilient",
+   "topic": "Route 53 alias records with Evaluate Target Health",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company serves its website through two Application Load Balancers in two Regions. The company created two Amazon Route 53 alias records with a failover routing policy. The company wants Route 53 to stop returning the primary record when all of the targets behind the primary load balancer are unhealthy, without creating a separate health check resource. Which setting meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Set a very long TTL on the alias records."
+    },
+    {
+     "id": "B",
+     "text": "Use a simple routing policy and list both load balancers."
+    },
+    {
+     "id": "C",
+     "text": "Turn on Evaluate Target Health on the primary alias record."
+    },
+    {
+     "id": "D",
+     "text": "Create an alias record to an Amazon S3 bucket."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "With Evaluate Target Health, Route 53 uses the health of the alias target, such as a load balancer with healthy targets, to decide whether to return the record. It makes a separate health check unnecessary.",
+   "optionNotes": {
+    "A": "A long TTL delays the clients' view of changes and does not check the health of the target.",
+    "B": "A simple policy has no health-based failover.",
+    "D": "A bucket is not the application's load balancer and has no connection to the failover of the website."
+   }
+  },
+  {
+   "id": "q56",
+   "domain": "resilient",
+   "topic": "Amazon FSx for Windows File Server Multi-AZ",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company hosts its Windows file shares on Amazon FSx for Windows File Server with a Single-AZ deployment. The shares must remain available if an Availability Zone fails, with automatic failover and without changes to the applications that use the SMB shares. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Create a second file system in another zone and copy files to it by hand every month."
+    },
+    {
+     "id": "B",
+     "text": "Take daily backups of the file system and restore the latest backup to a new file system after a failure."
+    },
+    {
+     "id": "C",
+     "text": "Use a Multi-AZ deployment type for the file system, with a standby file server in another zone."
+    },
+    {
+     "id": "D",
+     "text": "Move the shares to an Amazon EBS volume that is attached to a single EC2 instance."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "The Multi-AZ deployment type of FSx for Windows File Server synchronously replicates data to a standby file server in a different Availability Zone and fails over automatically, keeping the same DNS name for the share.",
+   "optionNotes": {
+    "A": "A manual monthly copy gives a poor recovery point and requires clients to change the share path.",
+    "B": "A restore takes a long time and causes an outage, so it is not an automatic failover.",
+    "D": "One instance and one volume are a single point of failure in one zone."
+   }
+  },
+  {
+   "id": "q57",
+   "domain": "resilient",
+   "topic": "SQS dead-letter queue redrive",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "Messages that cannot be processed by a consumer of an Amazon SQS queue are moved to a dead-letter queue after five attempts. A bug in the consumer was fixed, and the company now wants to send the 20,000 messages in the dead-letter queue back to the source queue for processing, without writing code. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Use the dead-letter queue redrive feature to move the messages back to the source queue."
+    },
+    {
+     "id": "B",
+     "text": "Ask the producers to send the 20,000 messages again."
+    },
+    {
+     "id": "C",
+     "text": "Delete the dead-letter queue, which causes the messages to return to the source queue."
+    },
+    {
+     "id": "D",
+     "text": "Change the dead-letter queue to a FIFO queue to make the messages process again."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "SQS supports starting a redrive from a dead-letter queue, which moves the messages to the source queue or another destination. It can be started from the console or an API without custom code.",
+   "optionNotes": {
+    "B": "The producers may not have the data anymore, and it puts work on them for messages that SQS already holds.",
+    "C": "Deleting the queue deletes its messages.",
+    "D": "The queue type cannot be changed, and it would not return the messages to the source queue."
+   }
+  },
+  {
+   "id": "q58",
+   "domain": "performance",
+   "topic": "Amazon QuickSight SPICE",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company's business intelligence team uses Amazon QuickSight dashboards that query a large relational database directly. When many users open the dashboards, the queries are slow and increase the load on the database. The data changes only once a day. Which solution improves the dashboard performance and reduces the database load?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Add a larger instance to the database and keep the direct queries from every dashboard."
+    },
+    {
+     "id": "B",
+     "text": "Import the data into SPICE, the in-memory engine of QuickSight, and schedule a daily refresh of the dataset."
+    },
+    {
+     "id": "C",
+     "text": "Ask the users to open the dashboards at different times of the day so that the queries do not overlap."
+    },
+    {
+     "id": "D",
+     "text": "Export the data to spreadsheets each morning and email them to all of the users."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "SPICE stores data in an in-memory engine that is optimized for fast analytics. Dashboards read from SPICE and not from the database, and a scheduled refresh keeps the data current for data that changes once a day.",
+   "optionNotes": {
+    "A": "A larger database still receives all of the queries and costs more.",
+    "C": "Asking users to avoid peak times is not a solution that scales and gives a poor experience.",
+    "D": "Emailed spreadsheets are static, hard to secure, and not interactive."
+   }
+  },
+  {
+   "id": "q59",
+   "domain": "resilient",
+   "topic": "EKS node groups across Availability Zones",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company runs a stateless application on Amazon EKS with a managed node group in one Availability Zone. After a zone outage, all pods were unavailable. The company wants the application to survive the loss of one Availability Zone with the least operational effort. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Increase the number of replicas of the deployment on the existing nodes."
+    },
+    {
+     "id": "B",
+     "text": "Use subnets in three Availability Zones for the node group, with topology spread constraints."
+    },
+    {
+     "id": "C",
+     "text": "Run the pods on a single larger node so that there are fewer parts that can fail."
+    },
+    {
+     "id": "D",
+     "text": "Take a snapshot of the cluster every hour and restore it after an outage."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "A managed node group that spans subnets in several Availability Zones places nodes in each zone. Topology spread constraints spread the pods across the zones, so the loss of one zone leaves the pods in the others running.",
+   "optionNotes": {
+    "A": "More replicas on nodes in the same zone still fail together when the zone fails.",
+    "C": "One node is a single point of failure.",
+    "D": "A restore after an outage is slow and causes downtime, and it is not a design for availability."
+   }
+  },
+  {
+   "id": "q60",
+   "domain": "resilient",
+   "topic": "S3 Same-Region Replication to a separate account",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company stores application logs in an Amazon S3 bucket. A new policy requires a second copy of the logs in a different AWS account in the same Region, so that the copy stays safe even if the first account is compromised. New logs must be copied automatically within minutes. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ask the operations team to copy the logs between the accounts every week."
+    },
+    {
+     "id": "B",
+     "text": "Enable S3 Versioning in the source bucket and rely on the versions as the second copy."
+    },
+    {
+     "id": "C",
+     "text": "Move the logs into a bucket with a Glacier storage class in the same account."
+    },
+    {
+     "id": "D",
+     "text": "Enable Same-Region Replication to a bucket in the other account, with versioning on both buckets."
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "S3 Replication works within the same Region and across accounts. It copies new objects automatically, usually within minutes, and requires versioning on both buckets.",
+   "optionNotes": {
+    "A": "A weekly manual copy leaves a long gap in which logs have no second copy.",
+    "B": "Versions are in the same bucket and the same account, so they do not protect against a compromised account.",
+    "C": "Another storage class in the same account does not provide a copy in a separate account."
+   }
+  },
+  {
+   "id": "q61",
+   "domain": "cost",
+   "topic": "Athena workgroup data scan limits",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company lets many analysts run ad hoc queries with Amazon Athena on a large data lake in Amazon S3. Occasionally, an analyst runs a query without a filter and scans hundreds of terabytes, which creates an unexpectedly high bill. The company wants to stop such queries automatically without blocking normal work. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Ask the analysts to review each query before running it and to add a filter when they can."
+    },
+    {
+     "id": "B",
+     "text": "Move the data lake to a smaller S3 bucket so that queries cannot scan as much data as before."
+    },
+    {
+     "id": "C",
+     "text": "Create Athena workgroups with a per-query data usage limit that cancels queries that scan too much."
+    },
+    {
+     "id": "D",
+     "text": "Disable Athena for all analysts and give them a dashboard instead."
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "Athena workgroups let the company set a per-query data scanned limit, which cancels a query that exceeds the limit. Workgroup-level limits and alarms can also control the total scan per period.",
+   "optionNotes": {
+    "A": "A manual review depends on people and does not stop an accidental scan.",
+    "B": "The size of a bucket is not a limit on what a query scans, and it would not match the data volume.",
+    "D": "Disabling Athena blocks the normal ad hoc work that the company wants to keep."
+   }
+  },
+  {
+   "id": "q62",
+   "domain": "secure",
+   "topic": "IAM Roles Anywhere for on-premises workloads",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company has on-premises servers that run batch jobs. The jobs need to call AWS APIs, such as reading objects from Amazon S3. The company currently uses long-term IAM user access keys that are stored on the servers, and the security team wants to eliminate them. The servers already have X.509 certificates from the company's certificate authority. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Use IAM Roles Anywhere with a trust anchor for the company's CA."
+    },
+    {
+     "id": "B",
+     "text": "Rotate the IAM user access keys every year and keep storing them on the servers."
+    },
+    {
+     "id": "C",
+     "text": "Create an IAM role and share its ARN with the servers."
+    },
+    {
+     "id": "D",
+     "text": "Store the access keys in an Amazon S3 bucket that only the servers can read."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "IAM Roles Anywhere lets workloads outside of AWS get temporary credentials for an IAM role by authenticating with X.509 certificates that are issued by a trusted certificate authority. No long-term keys are needed.",
+   "optionNotes": {
+    "B": "Annual rotation still leaves long-term keys on the servers for long periods.",
+    "C": "A role ARN is not a credential, and a role must be assumed through an authenticated request.",
+    "D": "Keys in a bucket are still long-term credentials, and a bucket would have to be accessed with credentials as well."
+   }
+  },
+  {
+   "id": "q63",
+   "domain": "performance",
+   "topic": "CloudFront for dynamic content acceleration",
+   "difficulty": "easy",
+   "selectCount": 1,
+   "text": "A company hosts a dynamic web application with personalized pages on Application Load Balancer targets in one Region. Users in other continents see slow page loads, even though the responses cannot be cached. The company wants to improve the performance for these users without moving the application. Which solution meets this requirement?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Put a CloudFront distribution in front of the load balancer, so users connect at nearby edge locations."
+    },
+    {
+     "id": "B",
+     "text": "Increase the instance sizes of the application servers so that each page is generated faster for every user."
+    },
+    {
+     "id": "C",
+     "text": "Add an Amazon S3 bucket and move the dynamic pages into it, then serve the pages from the bucket directly."
+    },
+    {
+     "id": "D",
+     "text": "Change the load balancer to an internal one so that traffic stays private."
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "CloudFront can accelerate dynamic content that cannot be cached. Users connect to a nearby edge location, and CloudFront reaches the origin over the AWS global network with persistent connections, which reduces latency.",
+   "optionNotes": {
+    "B": "Bigger instances reduce processing time but do not reduce the network latency for distant users.",
+    "C": "Personalized pages generated by an application cannot be served from a bucket.",
+    "D": "An internal load balancer is not reachable by the users on the internet."
+   }
+  },
+  {
+   "id": "q64",
+   "domain": "secure",
+   "topic": "VPC Traffic Mirroring for network inspection",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company runs an intrusion detection system on a fleet of Amazon EC2 instances. The security team wants to copy the actual network packets from the network interfaces of the production web servers to the detection system for deep inspection, without installing agents on the web servers and without changing the application traffic. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Enable VPC Flow Logs for the web server subnets and send the logs to the detection system."
+    },
+    {
+     "id": "B",
+     "text": "Configure VPC Traffic Mirroring with the web server interfaces as sources and the detection system as the target."
+    },
+    {
+     "id": "C",
+     "text": "Install packet capture software on every web server and forward the files by email."
+    },
+    {
+     "id": "D",
+     "text": "Create a network ACL that sends a copy of the traffic to the detection system."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "Traffic Mirroring copies network traffic from the elastic network interfaces of EC2 instances to a target, such as an appliance or a Network Load Balancer, for content inspection. It needs no agents on the instances.",
+   "optionNotes": {
+    "A": "Flow logs contain metadata about flows, such as addresses and ports, and not the packet contents that deep inspection needs.",
+    "C": "Installing software on every server is what the team wants to avoid, and email is not a transport for packet captures.",
+    "D": "Network ACLs allow or deny traffic and cannot copy it to another target."
+   }
+  },
+  {
+   "id": "q65",
+   "domain": "secure",
+   "topic": "SSE-C for customer-provided keys",
+   "difficulty": "medium",
+   "selectCount": 1,
+   "text": "A company's contract states that it must provide its own encryption key with every request to Amazon S3, and that AWS must not store the key. The company wants S3 to perform the encryption and decryption of the objects. Which solution meets these requirements?",
+   "options": [
+    {
+     "id": "A",
+     "text": "Use server-side encryption with Amazon S3 managed keys (SSE-S3)."
+    },
+    {
+     "id": "B",
+     "text": "Use server-side encryption with customer-provided keys (SSE-C) over HTTPS."
+    },
+    {
+     "id": "C",
+     "text": "Use server-side encryption with a customer managed AWS KMS key (SSE-KMS)."
+    },
+    {
+     "id": "D",
+     "text": "Turn on S3 Versioning so that the key is part of every version."
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "With SSE-C, the customer supplies the encryption key in each request over HTTPS. S3 uses it to encrypt or decrypt the object and does not store the key, so the customer is responsible for managing it.",
+   "optionNotes": {
+    "A": "With SSE-S3, S3 creates and stores the keys, which does not meet the contract.",
+    "C": "With SSE-KMS, the keys are stored in AWS KMS, so AWS stores the key.",
+    "D": "Versioning is not an encryption feature and does not handle keys."
+   }
+  }
+ ]
+}
